@@ -1,33 +1,70 @@
-🦠 Flu Syndrome Prediction — pred_sindromes_gripais
-A machine learning project to predict flu syndrome occurrences in Brazil using a Support Vector Regression (SVR) model, built with Python and Jupyter Notebook.
+# 🦠 Flu Syndrome Prediction
 
-📌 Overview
-Flu syndromes (síndromes gripais) are a recurring public health concern in Brazil, with seasonal spikes that strain health systems. This project uses historical epidemiological data from OpenDataSUS to predict future case counts using supervised machine learning.
+Machine learning on Brazilian public health data (OpenDataSUS) to predict daily flu syndrome cases with Support Vector Regression. My Computer Systems thesis project at UFF.
 
-🧠 Model & Results
-MetricValueAlgorithmSupport Vector Regression (SVR)Score0.7208R²0.7208Mean Absolute Error0.4466RMSE0.5284
-The SVR model achieved an R² of 0.72, meaning it explains ~72% of the variance in flu syndrome case counts — a solid result for epidemiological time-series prediction.
+**Stack:** Python · pandas · NumPy · scikit-learn · matplotlib · seaborn · Jupyter
 
-📁 Project Structure
+---
+
+## Overview
+
+Flu syndromes (*síndromes gripais*: COVID-19, influenza and similar) come in seasonal waves that strain health systems. This notebook uses the 2022 mild flu syndrome notifications for the state of Minas Gerais to build daily series of infected and deceased cases, smooth them with moving averages and train a regression model that predicts future case counts.
+
+## Model & Results
+
+| Metric | Value |
+|--------|-------|
+| Algorithm | Support Vector Regression (SVR) |
+| R² | 0.7208 |
+| Mean Absolute Error | 0.4466 |
+| RMSE | 0.5284 |
+
+The SVR model explains about 72% of the variance in daily case counts, a solid result for an epidemiological time series. Errors are on standardised values.
+
+## Project Structure
+
+```
 pred_sindromes_gripais/
 └── Pred. Sindromes Gripais/
-    └── pred_sindromes_gripais.ipynb   # Data loading, preprocessing, model training and evaluation
+    ├── Predição de óbitos por gripe via datasus.ipynb   # loading, cleaning, charts, training, evaluation
+    └── README.md                                        # data download notes (PT)
+```
 
-🚀 Getting Started
-Prerequisites
-bashpip install pandas numpy scikit-learn matplotlib jupyter
-Run
-bashjupyter notebook "Pred. Sindromes Gripais/pred_sindromes_gripais.ipynb"
+## Getting Started
 
-📊 Data
+1. Download the CSV files for your state from [OpenDataSUS · Notificações de Síndrome Gripal 2022](https://opendatasus.saude.gov.br/dataset/notificacoes-de-sindrome-gripal-leve-2022). The notebook uses the four Minas Gerais files.
+2. Save them in the `Pred. Sindromes Gripais/` folder.
+3. Install and run:
 
-Source: OpenDataSUS — Brazilian Ministry of Health open epidemiological data
-Target: Flu syndrome (síndrome gripal) case notifications
+```bash
+pip install pandas numpy scikit-learn matplotlib seaborn jupyter
+jupyter notebook "Pred. Sindromes Gripais/Predição de óbitos por gripe via datasus.ipynb"
+```
 
+## Data
 
-🛠 Tech Stack
-ToolPurposePythonCore languagescikit-learnSVR model + metricspandasData manipulationmatplotlibVisualizationJupyter NotebookDevelopment environment
+- **Source:** OpenDataSUS, the Brazilian Ministry of Health's open data portal
+- **Target:** daily flu syndrome case notifications (infected and deceased series)
 
-👤 Author
+## Tech Stack
 
-Pedro Oliveira
+| Tool | Purpose |
+|------|---------|
+| Python | Core language |
+| pandas, NumPy | Data cleaning and aggregation |
+| scikit-learn | SVR model, pipelines and metrics |
+| matplotlib, seaborn | Charts |
+| Jupyter Notebook | Development environment |
+
+---
+
+## 🇧🇷 Português
+
+Projeto de TCC (Sistemas de Computação, UFF): machine learning sobre as notificações de síndrome gripal do OpenDataSUS (Minas Gerais, 2022) para prever casos diários com SVR. R² de 0,72. Os dados são baixados no link acima e salvos na pasta do projeto antes de executar o notebook.
+
+---
+
+## 👤 Author
+
+**João Pedro de Oliveira** · Full-Stack Developer · Porto, Portugal
+[Portfolio](https://dropedev.vercel.app) · [LinkedIn](https://www.linkedin.com/in/dropedev)
